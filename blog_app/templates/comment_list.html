@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>OTUS</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'blog_app/style.css' %}">
+</head>
+<body>
+    <h1>Комментарии</h1>
+    <p><a href="{% url 'comment-create' %}">Добавить комментарий</a> | <a href="{% url 'post-list' %}">К постам</a></p>
+
+    {% if comments %}
+    <table>
+        <thead>
+            <tr><th>Id</th><th>Пост</th><th>Автор</th><th>Комментарий</th><th>Дата</th><th></th></tr>
+        </thead>
+        {% for comment in comments %}
+        <tr>
+            <td>{{ comment.id }}</td>
+            <td>{{ comment.post }}</td>
+            <td>{{ comment.user }}</td>
+            <td>{{ comment.text }}</td>
+            <td>{{ comment.created_at }}</td>
+            <td>
+                <a href="{% url 'comment-update' comment.id %}">Изменить</a> |
+                <a href="{% url 'comment-delete' comment.id %}">Удалить</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p>Комментариев пока нет.</p>
+    {% endif %}
+</body>
+</html>

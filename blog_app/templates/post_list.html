@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>OTUS</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'blog_app/style.css' %}">
+</head>
+<body>
+    <h1>Посты</h1>
+    <p><a href="{% url 'post-create' %}">Добавить пост</a></p>
+
+    {% if posts %}
+    <table>
+        <thead>
+            <tr><th>Id</th><th>Автор</th><th>Заголовок</th><th>Дата</th><th></th></tr>
+        </thead>
+        {% for post in posts %}
+        <tr>
+            <td>{{ post.id }}</td>
+            <td>{{ post.user }}</td>
+            <td>{{ post.title }}</td>
+            <td>{{ post.created_at }}</td>
+            <td>
+                <a href="{% url 'post-update' post.id %}">Изменить</a> |
+                <a href="{% url 'post-delete' post.id %}">Удалить</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p>Постов пока нет.</p>
+    {% endif %}
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>OTUS</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'blog_app/style.css' %}">
+</head>
+<body>
+    <h1>Удалить комментарий?</h1>
+    <p>
+        Автор: {{ object.user }}<br>
+        Пост: {{ object.post }}<br>
+        Текст: {{ object.text }}
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="submit" value="Удалить" >
+        <a href="{% url 'comment-list' %}">Отмена</a>
+    </form>
+</body>
+</html>

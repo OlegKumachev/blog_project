@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>OTUS</title>
+</head>
+<body>
+   <form method="POST" action="{% url 'edit' user.id %}">
+        {% csrf_token %}
+        <p>
+            <label>Изменить username</label><br>
+            <input type="text" name="username"  value="{{user.username}}"/>
+        </p>
+        <p>
+            <label>Изменить first_name</label><br>
+            <input type="text" name="first_name" value="{{user.first_name}}"/>
+        </p>
+        <p>
+            <label>Изменить email</label><br>
+            <input type="email" name="email" value="{{user.email}}" />
+        </p>
+        <input type="submit" value="Сохранить" >
+    </form>
+</body>
+</html>
